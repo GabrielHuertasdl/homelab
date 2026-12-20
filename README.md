@@ -9,6 +9,14 @@
 
 A single-node Proxmox VE server that I run and maintain. It hosts my self-hosted services and the production deployments of my own web applications, each isolated in its own LXC container, with remote access through WireGuard only.
 
+## Hardware
+
+| Component | Detail |
+|---|---|
+| **CPU** | 2 × Intel Xeon E5-2680 v3, 24 cores and 48 threads in total |
+| **Storage** | 1 TB Samsung NVMe for data, separate from the system volume |
+| **GPU** | None. The local LLM runs on CPU |
+
 ## Architecture
 
 ```mermaid
@@ -54,8 +62,8 @@ flowchart TB
 | **Immich** | Self-hosted photo and video backup |
 | **Ollama + Qwen3 30B** | Local LLM for my own apps (`qwen3:30b-a3b`, mixture of experts, 30B total parameters). Runs on CPU and listens on loopback only |
 | **Telegram monitor bot** | Metrics on demand, alerts when a service or container goes down — [code](telegram-monitor-bot/) |
-| **[Támesis](https://github.com/GabrielHuertasdl/tamesis)** | Agency site + multi-tenant SaaS; Docker Compose, versioned deploys with automatic `pg_dump` before migrations and one-command rollback |
-| **[Inmogest CRM](https://github.com/GabrielHuertasdl/inmogest-crm)** | Built locally, shipped with rsync, run as a dedicated system user under systemd |
+| **[Támesis](https://thamesis.gabriel-huertas.com)** | Agency site + multi-tenant SaaS; Docker Compose, versioned deploys with automatic `pg_dump` before migrations and one-command rollback |
+| **Inmogest CRM** | Built locally, shipped with rsync, run as a dedicated system user under systemd |
 
 ## Practices
 
