@@ -13,9 +13,11 @@ A single-node Proxmox VE server that I run and maintain. It hosts my self-hosted
 
 | Component | Detail |
 |---|---|
+| **Board** | Dual-socket Intel X99 |
 | **CPU** | 2 × Intel Xeon E5-2680 v3, 24 cores and 48 threads in total |
-| **Storage** | 1 TB Samsung NVMe for data, separate from the system volume |
-| **GPU** | None. The local LLM runs on CPU |
+| **RAM** | 256 GB DDR4 (8 × 32 GB) |
+| **Storage** | 256 GB NVMe for the system and 1 TB Samsung NVMe for data |
+| **GPU** | NVIDIA GT 610, display output only. The local LLM runs on CPU |
 
 ## Architecture
 
