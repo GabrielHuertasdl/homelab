@@ -24,7 +24,10 @@ flowchart TB
         HOM[Homarr<br/>dashboard]
         IMM[Immich<br/>photo library]
         BOT[Telegram monitor bot]
-        subgraph Apps["Production apps"]
+        subgraph AI["Local AI"]
+            LLM[Ollama<br/>Qwen3 30B, CPU only]
+        end
+        subgraph Apps["Web hosting"]
             TAM[Támesis<br/>Next.js + Postgres in Docker]
             INM[Inmogest CRM<br/>Next.js + SQLite, systemd]
             PRIV[Private apps]
@@ -35,6 +38,7 @@ flowchart TB
     Admin -- encrypted tunnel --> WG
     Internet -- HTTPS --> NPM
     NPM --> TAM & INM & VW & IMM
+    PRIV -- local API --> LLM
     WG -. admin access .-> PVE
     BOT -- Proxmox API, read-only --> PVE
     BOT -- wg show --> WG
@@ -48,6 +52,7 @@ flowchart TB
 | **Vaultwarden** | Self-hosted Bitwarden-compatible password manager |
 | **Homarr** | Service dashboard |
 | **Immich** | Self-hosted photo and video backup |
+| **Ollama + Qwen3 30B** | Local LLM for my own apps (`qwen3:30b-a3b`, mixture of experts, 30B total parameters). Runs on CPU and listens on loopback only |
 | **Telegram monitor bot** | Metrics on demand, alerts when a service or container goes down — [code](telegram-monitor-bot/) |
 | **[Támesis](https://github.com/GabrielHuertasdl/tamesis)** | Agency site + multi-tenant SaaS; Docker Compose, versioned deploys with automatic `pg_dump` before migrations and one-command rollback |
 | **[Inmogest CRM](https://github.com/GabrielHuertasdl/inmogest-crm)** | Built locally, shipped with rsync, run as a dedicated system user under systemd |
@@ -64,3 +69,4 @@ flowchart TB
 ## Notes
 
 - [WireGuard: reaching a remote LAN that overlaps your local subnet](docs/wireguard-subnet-overlap.md)
+- [Ollama on a dual-socket server: from 0.15 to 10.7 tokens/s](docs/ollama-numa-pinning.md)
